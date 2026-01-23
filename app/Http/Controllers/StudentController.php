@@ -2,50 +2,66 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Student;
 use Illuminate\Http\Request;
+use App\Models\Student;
 
 class StudentController extends Controller
 {
-    // READ
+    // Show all students
     public function index()
     {
         $students = Student::all();
         return view('students.index', compact('students'));
     }
 
-    // CREATE FORM
+    // Show form to create a new student
     public function create()
     {
         return view('students.create');
     }
 
-    // STORE DATA
+    // Store a new student
     public function store(Request $request)
     {
-        Student::create($request->all());
-        return redirect()->route('students.index');
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:students,email',
+        ]);
+
+        Student::create([
+            'name' => $request->name,
+            'email' => $request->email,
+        ]);
+
+        return redirect()->route('students.index')->with('success', 'Student added successfully.');
     }
 
-    // EDIT FORM
-    public function edit($id)
+    // Show form to edit a student
+    public function edit(Student $student)
     {
-        $student = Student::findOrFail($id);
         return view('students.edit', compact('student'));
     }
 
-    // UPDATE DATA
-    public function update(Request $request, $id)
+    // Update a student
+    public function update(Request $request, Student $student)
     {
-        $student = Student::findOrFail($id);
-        $student->update($request->all());
-        return redirect()->route('students.index');
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:students,email,' . $student->id,
+        ]);
+
+        $student->update([
+            'name' => $request->name,
+            'email' => $request->email,
+        ]);
+
+        return redirect()->route('students.index')->with('success', 'Student updated successfully.');
     }
 
-    // DELETE DATA
-    public function destroy($id)
+    // Delete a student
+    public function destroy(Student $student)
     {
-        Student::destroy($id);
-        return redirect()->route('students.index');
+        $student->delete();
+        return redirect()->route('students.index')->with('success', 'Student deleted successfully.');
     }
 }
