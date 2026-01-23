@@ -50,18 +50,21 @@ class StudentController extends Controller
             'email' => 'required|email|unique:students,email,' . $student->id,
         ]);
 
-        $student->update([
+        $student->fill([
             'name' => $request->name,
             'email' => $request->email,
-        ]);
+        ])->save();
 
         return redirect()->route('students.index')->with('success', 'Student updated successfully.');
     }
 
     // Delete a student
-    public function destroy(Student $student)
-    {
-        $student->delete();
-        return redirect()->route('students.index')->with('success', 'Student deleted successfully.');
-    }
+ public function destroy($id)
+{
+    $student = Student::findOrFail($id);
+    $student->delete($id);
+
+    return redirect()->route('students.index')
+        ->with('success', 'Student deleted successfully.');
+}
 }
