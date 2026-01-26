@@ -37,10 +37,12 @@ class StudentController extends Controller
     }
 
     // Show form to edit a student
-    public function edit(Student $student)
-    {
-        return view('students.edit', compact('student'));
-    }
+    public function edit($id)
+{
+    $student = Student::findOrFail($id);
+    return view('students.edit', compact('student'));
+}
+
 
     // Update a student
     public function update(Request $request, Student $student)
@@ -62,7 +64,7 @@ class StudentController extends Controller
  public function destroy($id)
 {
     $student = Student::findOrFail($id);
-    $student->delete($id);
+    $student->delete();
 
     return redirect()->route('students.index')
         ->with('success', 'Student deleted successfully.');

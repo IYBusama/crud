@@ -1,66 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Students List</title>
+    <title>Student CRUD</title>
 
-    <!-- Bootstrap CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 
 <div class="container mt-5">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Students</h2>
+        <h2>Student List</h2>
         <a href="{{ route('students.create') }}" class="btn btn-primary">
-            + Add Student
+            Add Student
         </a>
     </div>
 
-    <table class="table table-bordered table-striped text-center">
+    <table class="table table-bordered table-hover">
         <thead class="table-dark">
             <tr>
-                <th>ID</th>
                 <th>Name</th>
                 <th>Email</th>
-                <th width="200">Actions</th>
+                <th width="180">Action</th>
             </tr>
         </thead>
 
         <tbody>
-            @if($students->count() > 0)
-                @foreach($students as $student)
-                    <tr>
-                        <td>{{ $student->id }}</td>
-                        <td>{{ $student->name }}</td>
-                        <td>{{ $student->email }}</td>
-                        <td>
-                            <a href="{{ route('students.edit', $student->id) }}"
-                               class="btn btn-warning btn-sm">
-                                Edit
-                            </a>
+        @foreach($students as $student)
+            <tr>
+                <td>{{ $student->name }}</td>
+                <td>{{ $student->email }}</td>
+                <td>
+                    <a href="{{ route('students.edit', $student->id) }}"
+                       class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
 
-                            <form action="{{ route('students.destroy', $student->id) }}"
-                                  method="POST"
-                                  class="d-inline">
-                                @csrf
-                                @method('DELETE')
+                    <form action="{{ route('students.destroy', $student->id) }}"
+                          method="POST"
+                          class="d-inline">
+                        @csrf
+                        @method('DELETE')
 
-                                <button type="submit"
-                                        class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Are you sure?')">
-                                    Delete
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
-            @else
-                <tr>
-                    <td colspan="4">No students found</td>
-                </tr>
-            @endif
+                        <button type="submit"
+                                class="btn btn-sm btn-danger"
+                                onclick="return confirm('Are you sure?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        @endforeach
         </tbody>
     </table>
 
